@@ -66,7 +66,7 @@ export async function init(canvas, labelEl) {
   scene.add(world);
 
   // Core sphere (occludes back dots) + rim glow
-  world.add(new THREE.Mesh(new THREE.SphereGeometry(R * 0.995, 64, 64), new THREE.MeshBasicMaterial({ color: 0x14060a })));
+  world.add(new THREE.Mesh(new THREE.SphereGeometry(R * 0.995, 64, 64), new THREE.MeshBasicMaterial({ color: 0x0d2147 })));
   const glow = new THREE.Mesh(
     new THREE.SphereGeometry(R * 1.14, 64, 64),
     new THREE.ShaderMaterial({
@@ -123,7 +123,7 @@ export async function init(canvas, labelEl) {
     g.setAttribute('aT', new THREE.Float32BufferAttribute(P.map((_, k) => k / (P.length - 1)), 1));
     const m = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      uniforms: { uT: { value: 0 }, uOff: { value: i / ORIGINS.length }, uSpd: { value: 0.11 + (i % 5) * 0.018 }, uC: { value: new THREE.Color(i % 3 ? '#e4c690' : '#e7737f') } },
+      uniforms: { uT: { value: 0 }, uOff: { value: i / ORIGINS.length }, uSpd: { value: 0.11 + (i % 5) * 0.018 }, uC: { value: new THREE.Color(i % 3 ? '#e4c690' : '#8fb6ff') } },
       vertexShader: 'attribute float aT; varying float vT; void main(){ vT = aT; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
       fragmentShader: 'uniform float uT; uniform float uOff; uniform float uSpd; uniform vec3 uC; varying float vT; void main(){ float h = fract(uT*uSpd + uOff) * 1.6; float tail = smoothstep(h-.35, h, vT) * step(vT, h); gl_FragColor = vec4(uC, .16 + tail * .95); }',
     });

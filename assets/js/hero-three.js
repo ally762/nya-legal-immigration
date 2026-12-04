@@ -32,7 +32,7 @@ export function init(canvas) {
       uTime: { value: 0 },
       uPR: { value: renderer.getPixelRatio() },
       uGold: { value: new THREE.Color('#e9cf98') },
-      uRose: { value: new THREE.Color('#f3b8a0') },
+      uRose: { value: new THREE.Color('#b4cbff') },
       uIntro: { value: 0 },
     },
     vertexShader: /* glsl */`

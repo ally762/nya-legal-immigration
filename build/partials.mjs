@@ -34,7 +34,7 @@ export function head({ r, title, desc, page, schema = '' }) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${fullTitle}</title>
 <meta name="description" content="${desc}">
-<meta name="theme-color" content="#120405">
+<meta name="theme-color" content="#0e2348">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${fullTitle}">
 <meta property="og:description" content="${desc}">

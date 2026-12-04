@@ -50,7 +50,7 @@ const founderBlock = (r, { about = false } = {}) => `<section class="founder sec
 const finderBlock = (r) => {
   const svcMap = Object.fromEntries(services.map((s) => [s.slug, { t: s.title, k: areas[s.area].name, d: s.short, h: `${s.area}/${s.slug}.html`, i: px(s.image, 900) }]));
   const data = JSON.stringify({ pathways: pathways.map(({ id, label, q, options }) => ({ id, label, q, options })), svc: svcMap }).replace(/</g, '\\u003c');
-  return `<section class="finder sec sec--wine" id="pathway">
+  return `<section class="finder sec sec--royal" id="pathway">
   <div class="container finder__grid">
     <div class="finder__intro">
       <p class="eyebrow eyebrow--light" data-reveal>Pathway finder</p>
@@ -323,7 +323,7 @@ ${founderBlock(r, { about: true })}
   </div>
 </section>
 
-<section class="principles sec sec--wine">
+<section class="principles sec sec--royal">
   <div class="container">
     <div class="sec__head">
       <p class="eyebrow eyebrow--light" data-reveal>How we work</p>
@@ -397,7 +397,7 @@ export function hub(key) {
   const list = inArea(key);
   const extra = {
     immigration: finderBlock(r),
-    paralegal: `<section class="forums sec sec--wine">
+    paralegal: `<section class="forums sec sec--royal">
       <div class="container">
         <div class="sec__head sec__head--split">
           <div><p class="eyebrow eyebrow--light" data-reveal>Where we appear</p><h2 class="h2" data-split>The courts and tribunals <em>we know best</em>.</h2></div>
@@ -408,7 +408,7 @@ export function hub(key) {
         </div>
       </div>
     </section>`,
-    notary: `<section class="appts sec sec--wine">
+    notary: `<section class="appts sec sec--royal">
       <div class="container">
         <div class="sec__head sec__head--split">
           <div><p class="eyebrow eyebrow--light" data-reveal>Appointment options</p><h2 class="h2" data-split>Notarized <em>your way</em>.</h2></div>
